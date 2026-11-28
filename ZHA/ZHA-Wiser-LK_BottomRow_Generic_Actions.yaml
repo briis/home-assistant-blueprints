@@ -6,7 +6,7 @@ blueprint:
     while the top row keeps controlling the load wired to the device.
 
 
-    Requires the custom ZHA quirk in ZHA/quirks/schneider_lk_switch.py of this
+    Requires the custom ZHA quirk in ZHA/quirks/schneider_lk_fuga.py of this
     repository and the bottom row set up as described in the README:
 
     - LK Dimmer: S3 = "Dimmer", S4 = "DimmerOpposite" and the bottom row
