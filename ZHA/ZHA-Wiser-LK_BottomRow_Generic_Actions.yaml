@@ -1,5 +1,5 @@
 blueprint:
-  name: Schneider LK Bottom Row Generic Actions
+  name: Schneider LK Dimmer & Relay Bottom Row Actions
   description: >-
     Use the bottom-row buttons of a Schneider Electric LK FUGA Wiser wireless
     dimmer ("LK Dimmer") or double relay ("LK Switch") for your own actions,
