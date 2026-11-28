@@ -1,0 +1,82 @@
+blueprint:
+  name: Schneider LK Bottom Row Generic Actions
+  description: >-
+    Run your own actions from the bottom-row buttons of a Schneider Electric
+    LK FUGA Wiser wireless dimmer ("LK Dimmer") or double relay ("LK Switch").
+
+
+    Requires the custom ZHA quirk in ZHA/quirks/schneider_lk_switch.py of this
+    repository, which exposes the switch-action settings, with
+    "Switch actions S3" and "Switch actions S4" set to "Scene". In that mode the
+    bottom row no longer controls the load and instead sends a Scenes "recall"
+    command: bottom-left on endpoint 23, bottom-right on endpoint 24.
+
+
+    LK Dimmer only: also set "Up scene ID" and "Down scene ID" on S3 to 101 and
+    on S4 to 102 (any scene the dimmer doesn't store), otherwise the dimmer
+    recalls its own scenes 1/2 and the light still switches.
+  domain: automation
+  author: Bjarne Riis
+  source_url: https://github.com/briis/home-assistant-blueprints/blob/main/ZHA/ZHA-Wiser-LK_BottomRow_Generic_Actions.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    switch_device:
+      name: LK FUGA switch
+      description: The LK Dimmer or LK Switch whose bottom row you want to use.
+      selector:
+        device:
+          filter:
+            - integration: zha
+              manufacturer: Schneider Electric
+              model: LK Dimmer
+            - integration: zha
+              manufacturer: Schneider Electric
+              model: LK Switch
+    buttons:
+      name: Buttons
+      icon: mdi:gesture-tap-button
+      input:
+        bottom_left_action:
+          name: Bottom-left button
+          description: Actions to run when the bottom-left button is pressed.
+          default: []
+          selector:
+            action: {}
+        bottom_right_action:
+          name: Bottom-right button
+          description: Actions to run when the bottom-right button is pressed.
+          default: []
+          selector:
+            action: {}
+
+mode: queued
+max: 5
+max_exceeded: silent
+
+triggers:
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input switch_device
+      endpoint_id: 23
+      command: recall
+    id: bottom_left
+  - trigger: event
+    event_type: zha_event
+    event_data:
+      device_id: !input switch_device
+      endpoint_id: 24
+      command: recall
+    id: bottom_right
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: bottom_left
+        sequence: !input bottom_left_action
+      - conditions:
+          - condition: trigger
+            id: bottom_right
+        sequence: !input bottom_right_action
