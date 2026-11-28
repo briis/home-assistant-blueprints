@@ -20,12 +20,13 @@ Decoupling a button from its relay (tested on LK Switch firmware 0x010218ff):
   command "recall". Both buttons send identical payloads, so tell them
   apart by endpoint_id. No hold/release events in this mode.
 
-LK Dimmer difference: in "Scene" mode the bottom buttons recall scene 1
-(endpoint 23) and scene 2 (endpoint 24), which are stored on the dimmer's
-own endpoint 3, so the light still switches. Fix: set the button's up and
-down scene IDs to a scene the dimmer doesn't have, e.g. 101 on S3 and 102
-on S4. The buttons then only send the recall event (with scene_id 101/102).
-The LK Switch sends scene 0 and doesn't need this.
+LK Dimmer: only the top row is linked to the load, through a normal Zigbee
+binding (endpoints 21/22 -> 3). For press and hold events from the bottom row
+without touching the light: S3 = "Dimmer", S4 = "DimmerOpposite", unbind the
+dimmer from itself, then re-bind only the top row with the temporary quirk in
+temp-rebind/ (see the README). For press only, "Scene" mode also works, but the
+dimmer then recalls its own scenes 1/2 and still switches the light, so set the
+up and down scene IDs to scenes it doesn't have (101 on S3, 102 on S4).
 
 All settings are stored on the device and survive HA/ZHA restarts.
 """
