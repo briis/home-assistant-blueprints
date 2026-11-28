@@ -25,7 +25,7 @@ Link | Integration | Hardware | Description
 
 ## Custom ZHA quirk for LK Dimmer and LK Switch
 
-Out of the box, ZHA links the bottom-row buttons on the Schneider Electric LK Dimmer and LK Switch (LK FUGA Wiser double relay, 545D6514) to the load, and has no setting to change that. The quirk in [`ZHA/quirks/schneider_lk_fuga.py`](ZHA/quirks/schneider_lk_fuga.py) adds these settings to the device page for each button endpoint (S1 to S4): *Switch actions*, *Switch indication*, *Up scene ID* and *Down scene ID*. Copy it to your ZHA `custom_quirks_path` folder and restart Home Assistant.
+Out of the box, ZHA links the bottom-row buttons on the Schneider Electric LK Dimmer and LK Switch (LK FUGA Wiser double relay, 545D6514) to the load, and has no setting to change that. The quirk in [`ZHA/quirks/schneider_lk_relay_dimmer.py`](ZHA/quirks/schneider_lk_relay_dimmer.py) adds these settings to the device page for each button endpoint (S1 to S4): *Switch actions*, *Switch indication*, *Up scene ID* and *Down scene ID*. Copy it to your ZHA `custom_quirks_path` folder and restart Home Assistant.
 
 Button endpoints: top-left 21, top-right 22, bottom-left 23, bottom-right 24. The settings are stored on the device, so they survive restarts of Home Assistant and ZHA.
 
@@ -39,7 +39,7 @@ On the dimmer, only the top row is linked to the load, through a normal Zigbee b
 
 1. Set **Switch actions S3** to `Dimmer` and **Switch actions S4** to `DimmerOpposite` (same as the top row).
 2. Remove the dimmer's bindings to itself: WebSocket command `zha/devices/unbind` with the dimmer's IEEE as both `source_ieee` and `target_ieee`. The top row stops controlling the light at this point.
-3. Put the temporary quirk from [`ZHA/quirks/temp-rebind/schneider_lk_fuga.py`](ZHA/quirks/temp-rebind/schneider_lk_fuga.py) in place of the normal one and restart. It hides the bottom row's on/off and dim clusters from ZHA.
+3. Put the temporary quirk from [`ZHA/quirks/temp-rebind/schneider_lk_relay_dimmer.py`](ZHA/quirks/temp-rebind/schneider_lk_relay_dimmer.py) in place of the normal one and restart. It hides the bottom row's on/off and dim clusters from ZHA.
 4. Bind the dimmer to itself: `zha/devices/bind` with the same IEEE as source and target. Because of the temporary quirk, only the top row (21/22) is bound.
 5. Put the normal quirk back and restart.
 

@@ -1,4 +1,4 @@
-"""TEMPORARY version of schneider_lk_fuga.py - only for re-binding the LK Dimmer top row.
+"""TEMPORARY version of schneider_lk_relay_dimmer.py - only for re-binding the LK Dimmer top row.
 
 Same as the normal quirk, but hides the bottom-row (endpoints 23/24) OnOff and
 LevelControl client clusters from ZHA, so a ZHA device-to-device bind of the
