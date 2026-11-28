@@ -25,24 +25,11 @@ Link | Integration | Hardware | Description
 
 ## Custom ZHA quirk for LK Dimmer and LK Switch
 
-Out of the box, ZHA links the bottom-row buttons on the Schneider Electric LK Dimmer and LK Switch (LK FUGA Wiser double relay, 545D6514) to the load, and has no setting to change that. The quirk in [`ZHA/quirks/schneider_lk_relay_dimmer.py`](ZHA/quirks/schneider_lk_relay_dimmer.py) adds these settings to the device page for each button endpoint (S1 to S4): *Switch actions*, *Switch indication*, *Up scene ID* and *Down scene ID*. Copy it to your ZHA `custom_quirks_path` folder and restart Home Assistant.
+Out of the box, ZHA links the bottom-row buttons on the Schneider Electric LK Dimmer and LK Switch (LK FUGA Wiser double relay, 545D6514) to the load, and has no setting to change that. The *Bottom Row Generic Actions* blueprint needs my custom quirk [`schneider_lk_relay_dimmer.py`](https://github.com/briis/Home-Assistant-Mods/blob/main/zha_quirks/schneider_lk_relay_dimmer.py) from the Home-Assistant-Mods repository, which adds the button settings to the device page.
 
-Button endpoints: top-left 21, top-right 22, bottom-left 23, bottom-right 24. The settings are stored on the device, so they survive restarts of Home Assistant and ZHA.
+In short:
 
-### LK Switch: press only
+- **LK Switch** (press only): set **Switch actions S3** and **S4** to `Scene`.
+- **LK Dimmer** (press and hold): set **Switch actions S3** to `Dimmer` and **S4** to `DimmerOpposite`, then re-bind only the top row to the load with the temporary quirk.
 
-Set **Switch actions S3** and **S4** to `Scene`. The bottom row then sends a Scenes `recall` event instead of switching the relay. (`NotUsed` turns the buttons off completely.)
-
-### LK Dimmer: press and hold (dimming)
-
-On the dimmer, only the top row is linked to the load, through a normal Zigbee binding (endpoints 21/22 to endpoint 3). With the bottom row in dimmer mode and without that binding, it sends `on`/`off`, `move`/`move_with_on_off` and `stop_with_on_off` events without touching the light.
-
-1. Set **Switch actions S3** to `Dimmer` and **Switch actions S4** to `DimmerOpposite` (same as the top row).
-2. Remove the dimmer's bindings to itself: WebSocket command `zha/devices/unbind` with the dimmer's IEEE as both `source_ieee` and `target_ieee`. The top row stops controlling the light at this point.
-3. Put the temporary quirk from [`ZHA/quirks/temp-rebind/schneider_lk_relay_dimmer.py`](ZHA/quirks/temp-rebind/schneider_lk_relay_dimmer.py) in place of the normal one and restart. It hides the bottom row's on/off and dim clusters from ZHA.
-4. Bind the dimmer to itself: `zha/devices/bind` with the same IEEE as source and target. Because of the temporary quirk, only the top row (21/22) is bound.
-5. Put the normal quirk back and restart.
-
-ZHA can only bind or unbind all button endpoints of a device at once, which is why the temporary quirk is needed. With several dimmers, do step 2 for all of them, then steps 3 to 5 once. A ZHA group binding doesn't work as an alternative: the dimmer ignores group commands it sends itself.
-
-If you only need presses, the simpler option is `Scene` mode as on the LK Switch. Then also set **Up scene ID S3** and **Down scene ID S3** to `101`, and **Up scene ID S4** and **Down scene ID S4** to `102`. By default the dimmer recalls its own stored scenes 1 and 2, which still switch the light.
+The full steps are in the [setup guide](https://github.com/briis/Home-Assistant-Mods/blob/main/zha_quirks/README.md#lk-switch-and-lk-dimmer-setup).

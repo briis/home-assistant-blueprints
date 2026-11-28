@@ -6,8 +6,9 @@ blueprint:
     while the top row keeps controlling the load wired to the device.
 
 
-    Requires the custom ZHA quirk in ZHA/quirks/schneider_lk_relay_dimmer.py of this
-    repository and the bottom row set up as described in the README:
+    Requires the custom ZHA quirk schneider_lk_relay_dimmer.py from
+    https://github.com/briis/Home-Assistant-Mods (zha_quirks folder) and the
+    bottom row set up as described there:
 
     - LK Dimmer: S3 = "Dimmer", S4 = "DimmerOpposite" and the bottom row
       unbound from the load. Supports press and hold (dimming).
