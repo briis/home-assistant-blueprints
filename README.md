@@ -30,6 +30,6 @@ Out of the box, ZHA links the bottom-row buttons on the Schneider Electric LK Di
 In short:
 
 - **LK Switch** (press only): set **Switch actions S3** and **S4** to `Scene`.
-- **LK Dimmer** (press and hold): set **Switch actions S3** to `Dimmer` and **S4** to `DimmerOpposite`, then re-bind only the top row to the load with the temporary quirk.
+- **LK Dimmer** (press and hold): set **Switch actions S3** to `Dimmer` and **S4** to `DimmerOpposite`.
 
 The full steps are in the [setup guide](https://github.com/briis/Home-Assistant-Mods/blob/main/zha_quirks/README.md#lk-switch-and-lk-dimmer-setup).
