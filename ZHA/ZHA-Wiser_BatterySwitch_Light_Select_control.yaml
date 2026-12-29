@@ -78,7 +78,6 @@ blueprint:
         text:
 
 mode: restart
-max_exceeded: silent
 
 triggers:
   - trigger: event

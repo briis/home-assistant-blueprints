@@ -41,7 +41,6 @@ blueprint:
             - "Radio Soft"
 
 mode: restart
-max_exceeded: silent
 
 triggers:
   - trigger: event
