@@ -78,7 +78,6 @@ blueprint:
 
 # Restart: a "stop" (button released) ends a running volume loop.
 mode: restart
-max_exceeded: silent
 
 triggers:
   - trigger: event

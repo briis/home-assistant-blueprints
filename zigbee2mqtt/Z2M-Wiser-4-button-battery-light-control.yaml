@@ -88,7 +88,6 @@ blueprint:
           mode: slider
   source_url: https://raw.githubusercontent.com/briis/home-assistant-blueprints/main/zigbee2mqtt/Z2M-Wiser-4-button-battery-light-control.yaml
 mode: restart
-max_exceeded: silent
 trigger:
   - platform: mqtt
     topic: !input schneider_wiser_sw

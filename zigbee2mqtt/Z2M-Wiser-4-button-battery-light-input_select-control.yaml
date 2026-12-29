@@ -114,7 +114,6 @@ blueprint:
             - "100% åben"
   source_url: https://raw.githubusercontent.com/briis/home-assistant-blueprints/main/zigbee2mqtt/Z2M-Wiser-4-button-battery-light-input_select-control.yaml
 mode: restart
-max_exceeded: silent
 trigger:
   # button_UL_short_press
   - platform: mqtt

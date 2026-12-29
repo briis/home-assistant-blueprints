@@ -74,7 +74,6 @@ blueprint:
 
 # Restart: new motion during the wait starts over, keeping the light on.
 mode: restart
-max_exceeded: silent
 
 variables:
   motion_entities: !input motion_entity
